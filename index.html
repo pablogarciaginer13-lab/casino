@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casino Royale - Tragaperras Premium</title>
+    <style>
+        :root {
+            --gold: #ffd700;
+            --dark-bg: #1a1a2e;
+            --neon-blue: #00f2fe;
+            --neon-pink: #ff007f;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #fff;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .casino-container {
+            background: linear-gradient(145deg, #0f0c20, #241442);
+            border: 4px solid var(--gold);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3), inset 0 0 15px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 0;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid #333;
+        }
+
+        .stat-box-label {
+            font-size: 12px;
+            color: #aaa;
+            text-transform: uppercase;
+        }
+
+        .stat-box-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--neon-blue);
+        }
+
+        .stat-box-value.money {
+            color: #4edf7a;
+        }
+
+        .slot-machine {
+            background: #000;
+            border: 6px solid #333;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-around;
+            padding: 20px 10px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.9);
+        }
+
+        .reel {
+            background: #fff;
+            width: 28%;
+            height: 120px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 60px;
+            transition: transform 0.1s ease-in-out;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+            user-select: none;
+        }
+
+        .reel.spinning {
+            animation: spin 0.1s infinite linear;
+        }
+
+        @keyframes spin {
+            0% { transform: translateY(-10px); }
+            50% { transform: translateY(10px); }
+            100% { transform: translateY(-10px); }
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .bet-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .bet-btn {
+            background: #222;
+            border: 2px solid #444;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .bet-btn.active {
+            background: var(--neon-pink);
+            border-color: #ff007f;
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+        }
+
+        .spin-btn {
+            background: linear-gradient(180deg, #ffcc00, #ff9900);
+            border: none;
+            color: #000;
+            padding: 18px;
+            font-size: 22px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 10px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 0 #cc7a00, 0 10px 20px rgba(0,0,0,0.4);
+            transition: all 0.1s ease;
+        }
+
+        .spin-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #cc7a00, 0 5px 10px rgba(0,0,0,0.4);
+        }
+
+        .spin-btn:disabled {
+            background: #555;
+            color: #888;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .message {
+            height: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 15px;
+            color: var(--gold);
+        }
+
+        .info-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        .panel {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #333;
+            padding: 12px;
+            border-radius: 8px;
+            height: 150px;
+            overflow-y: auto;
+        }
+
+        .panel h3 {
+            margin-top: 0;
+            margin-bottom: 8px;
+            color: var(--neon-blue);
+            border-bottom: 1px solid #333;
+            padding-bottom: 4px;
+        }
+
+        .pay-table ul, .history ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .pay-table li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .history li {
+            padding: 3px 0;
+            border-bottom: 1px dashed #222;
+        }
+    </style>
+</head>
+<body>
+
+<div class="casino-container">
+    <h1>🎰 Vegas Slots 🎰</h1>
+
+    <div class="stats-bar">
+        <div>
+            <div class="stat-box-label">Saldo</div>
+            <div id="balance" class="stat-box-value money">$1000</div>
+        </div>
+        <div>
+            <div class="stat-box-label">Último Premio</div>
+            <div id="last-win" class="stat-box-value">$0</div>
+        </div>
+    </div>
+
+    <div class="slot-machine">
+        <div id="reel1" class="reel">🍒</div>
+        <div id="reel2" class="reel">🍋</div>
+        <div id="reel3" class="reel">💎</div>
+    </div>
+
+    <div class="controls">
+        <div class="bet-selector">
+            <span style="color: #aaa; font-size: 14px;">APUESTA:</span>
+            <button class="bet-btn active" onclick="setBet(10)">$10</button>
+            <button class="bet-btn" onclick="setBet(20)">$20</button>
+            <button class="bet-btn" onclick="setBet(50)">$50</button>
+            <button class="bet-btn" onclick="setBet(100)">$100</button>
+        </div>
+
+        <button id="spin-button" class="spin-btn" onclick="spin()">¡Girar!</button>
+    </div>
+
+    <div id="message" class="message">¡Prueba tu suerte!</div>
+
+    <div class="info-sections">
+        <div class="panel pay-table">
+            <h3>Premios (Multiplicadores)</h3>
+            <ul>
+                <li><span>💎 💎 💎 (Jackpot)</span> <span>x100</span></li>
+                <li><span>7️⃣ 7️⃣ 7️⃣</span> <span>x50</span></li>
+                <li><span>🍉 🍉 🍉</span> <span>x20</span></li>
+                <li><span>🍋 🍋 🍋</span> <span>x10</span></li>
+                <li><span>🍒 🍒 🍒</span> <span>x5</span></li>
+                <li><span>Cualquier Par (2 igual)</span> <span>x2</span></li>
+            </ul>
+        </div>
+        <div class="panel">
+            <h3>Historial de Jugadas</h3>
+            <ul id="history-list" class="history">
+                <!-- Se rellena dinámicamente -->
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Configuración del juego
+    const symbols = ['🍒', '🍋', '🍉', '7️⃣', '💎'];
+    const multipliers = {
+        '💎💎💎': 100,
+        '7️⃣7️⃣7️⃣': 50,
+        '🍉🍉🍉': 20,
+        '🍋🍋🍋': 10,
+        '🍒🍒🍒': 5
+    };
+
+    let balance = 1000;
+    let currentBet = 10;
+    let isSpinning = false;
+
+    // Inicialización del Audio contextual (Generador de sonidos artificiales)
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playSound(type) {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'spin') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(400, audioCtx.currentTime + 0.1);
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.1);
+        } else if (type === 'stop') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.05);
+        } else if (type === 'win') {
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+            osc.frequency.setValueAtTime(600, audioCtx.currentTime + 0.1);
+            osc.frequency.setValueAtTime(800, audioCtx.currentTime + 0.2);
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.4);
+        } else if (type === 'lose') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(200, audioCtx.currentTime);
+            osc.frequency.linearRampToValueAtTime(100, audioCtx.currentTime + 0.3);
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.3);
+        }
+    }
+
+    function setBet(amount) {
+        if (isSpinning) return;
+        currentBet = amount;
+        document.querySelectorAll('.bet-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if(btn.textContent === `$${amount}`) btn.classList.add('active');
+        });
+    }
+
+    function getRandomSymbol() {
+        // Lógica de probabilidad indexada (el Diamante es más difícil)
+        const rand = Math.random();
+        if (rand < 0.35) return '🍒';      // 35%
+        if (rand < 0.65) return '🍋';      // 30%
+        if (rand < 0.85) return '🍉';      // 20%
+        if (rand < 0.96) return '7️⃣';      // 11%
+        return '💎';                       // 4%
+    }
+
+    function updateUI() {
+        document.getElementById('balance').textContent = `$${balance}`;
+    }
+
+    function addHistory(text) {
+        const list = document.getElementById('history-list');
+        const li = document.createElement('li');
+        li.textContent = text;
+        list.insertBefore(li, list.firstChild);
+    }
+
+    function spin() {
+        if (isSpinning) return;
+        if (balance < currentBet) {
+            document.getElementById('message').textContent = "❌ Saldo insuficiente";
+            playSound('lose');
+            return;
+        }
+
+        // Asegurar la activación del contexto de audio por políticas del navegador
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        isSpinning = true;
+        balance -= currentBet;
+        updateUI();
+        
+        document.getElementById('message').textContent = "🎰 Girando...";
+        document.getElementById('spin-button').disabled = true;
+
+        const r1 = document.getElementById('reel1');
+        const r2 = document.getElementById('reel2');
+        const r3 = document.getElementById('reel3');
+
+        r1.classList.add('spinning');
+        r2.classList.add('spinning');
+        r3.classList.add('spinning');
+
+        // Sonido de giro iterativo
+        let spinSoundInterval = setInterval(() => playSound('spin'), 100);
+
+        // Parada secuencial de los rodillos
+        setTimeout(() => {
+            r1.classList.remove('spinning');
+            r1.textContent = getRandomSymbol();
+            playSound('stop');
+        }, 800);
+
+        setTimeout(() => {
+            r2.classList.remove('spinning');
+            r2.textContent = getRandomSymbol();
+            playSound('stop');
+        }, 1400);
+
+        setTimeout(() => {
+            clearInterval(spinSoundInterval);
+            r3.classList.remove('spinning');
+            r3.textContent = getRandomSymbol();
+            playSound('stop');
+            
+            checkResult(r1.textContent, r2.textContent, r3.textContent);
+        }, 2000);
+    }
+
+    function checkResult(res1, res2, res3) {
+        isSpinning = false;
+        document.getElementById('spin-button').disabled = false;
+        
+        const combination = res1 + res2 + res3;
+        let prize = 0;
+        let messageText = "";
+
+        // 3 Iguales
+        if (res1 === res2 && res2 === res3) {
+            const mult = multipliers[combination] || 5;
+            prize = currentBet * mult;
+            messageText = `🎉 ¡JACKPOT! Tres ${res1} (x${mult}) -> +$${prize}`;
+            playSound('win');
+        } 
+        // 2 Iguales (Par)
+        else if (res1 === res2 || res2 === res3 || res1 === res3) {
+            prize = currentBet * 2;
+            messageText = `✨ ¡Par! Dos iguales (x2) -> +$${prize}`;
+            playSound('win');
+        } 
+        // Pierde
+        else {
+            messageText = "Suerte para la próxima.";
+            playSound('lose');
+        }
+
+        balance += prize;
+        document.getElementById('last-win').textContent = `$${prize}`;
+        document.getElementById('message').textContent = messageText;
+        
+        // Registrar historial
+        const historyText = `[Bet $${currentBet}] [${res1}|${res2}|${res3}] -> ${prize > 0 ? 'Ganaste $' + prize : 'Perdiste'}`;
+        addHistory(historyText);
+        
+        updateUI();
+    }
+</script>
+
+</body>
+</html>
